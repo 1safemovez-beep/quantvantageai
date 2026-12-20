@@ -466,7 +466,7 @@ with tab_list[0]:
                                 }
                             ],
                         )
-                        report_text = response.content[0].text
+                        report_text = "".join(block.text for block in response.content if getattr(block, "type", None) == "text")
                 except Exception as e:
                     st.warning(f"AI service unavailable ({str(e)}). Generated a local fallback finale report.")
                     report_text = build_fallback_finale_report(app_name, context_notes, advertising_price_note, commercial_price_note)
