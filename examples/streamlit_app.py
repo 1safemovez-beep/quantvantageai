@@ -511,7 +511,7 @@ with tab_list[0]:
                     client = anthropic.Anthropic(api_key=api_key)
                     with st.spinner("Building commercial evaluation..."):
                         response = client.messages.create(
-                            model="claude-sonnet-4-5",
+                            model="claude-sonnet-5-5",
                             max_tokens=2400,
                             messages=[
                                 {
