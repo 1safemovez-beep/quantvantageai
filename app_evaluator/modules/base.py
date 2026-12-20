@@ -35,6 +35,6 @@ class BaseModule:
                 max_tokens=800,
                 messages=[{"role": "user", "content": full_prompt}]
             )
-            return response.content[0].text
+            return "".join(block.text for block in response.content if getattr(block, "type", None) == "text")
         except Exception as e:
             return f"AI Error: {str(e)}"
